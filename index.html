@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>青语 · 党团事务助手</title>
+    <meta
+      name="description"
+      content="面向在校大学生的党团知识科普与事务指引助手，依据《党章》《团章》，把入团、入党、团费、组织关系等流程讲清楚。"
+    />
+    <meta name="theme-color" content="#b4232a" />
+    <meta property="og:title" content="青语 · 党团事务助手" />
+    <meta
+      property="og:description"
+      content="把党团知识讲清楚，把办事流程说明白。开源、可部署、支持本地知识库与 AI 增强双模式。"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#chat">跳到智能问答</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="青语 · 党团事务助手 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" role="img" focusable="false">
+              <circle cx="20" cy="20" r="19" fill="#b4232a" />
+              <path d="M20 7l3.4 8.2 8.8.7-6.7 5.8 2 8.6L20 25.4l-7.5 4.9 2-8.6-6.7-5.8 8.8-.7z" fill="#f6d99b" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>青语</strong>
+            <em>党团事务助手</em>
+          </span>
+        </a>
+        <nav class="nav" aria-label="主导航">
+          <a href="#chat">智能问答</a>
+          <a href="#knowledge">知识库</a>
+          <a href="#about">开源说明</a>
+        </nav>
+        <span class="mode-badge" id="modeBadge" title="当前回答模式">本地知识库</span>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <p class="eyebrow"><span class="dot"></span>高校党团事务 · 知识科普</p>
+        <h1>把党团知识讲清楚，<br />把办事流程说明白。</h1>
+        <p class="hero-sub">
+          我是青语，一位耐心的“学长学姐”型助手。查理论、问流程、准备材料，都可以从一句话开始。
+          回答只依据《党章》《团章》和官方文件，复杂个人情况会提醒你找辅导员或学院团委确认。
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="startBtn" type="button">开始提问</button>
+          <a class="btn btn-ghost" href="#knowledge">看看知识库</a>
+        </div>
+        <ul class="hero-stats" aria-label="产品特点">
+          <li><strong>28+</strong><span>知识条目</span></li>
+          <li><strong>4 段式</strong><span>流程指引</span></li>
+          <li><strong>双模式</strong><span>本地 / AI</span></li>
+          <li><strong>MIT</strong><span>开源许可</span></li>
+        </ul>
+      </section>
+
+      <section class="wrap" id="chat">
+        <div class="chat-shell">
+          <div class="chat-main">
+            <div class="chat-head">
+              <div class="chat-title">
+                <span class="avatar" aria-hidden="true">青</span>
+                <div>
+                  <h2>青语 · 智能问答</h2>
+                  <p>依据《党章》《团章》，回答有出处</p>
+                </div>
+              </div>
+              <div class="chat-tools">
+                <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+                <span class="status-text" id="statusText">已就绪</span>
+                <button class="icon-btn" id="clearBtn" type="button" title="清空对话" aria-label="清空对话">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-8 0 1 12a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2l1-12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="chat-log" id="chatLog" role="log" aria-live="polite" aria-label="对话记录">
+              <article class="msg msg-bot">
+                <span class="avatar small" aria-hidden="true">青</span>
+                <div class="bubble">
+                  <p>
+                    同学你好，我是青语，你的党团事务小助手。党团理论、入团入党流程、团费与组织关系，都可以问我。我会先给结论，再讲依据；遇到复杂个人情况，我会建议你找辅导员或学院团委确认。
+                  </p>
+                  <div class="suggest" id="suggest">
+                    <button type="button">共青团的性质是什么？</button>
+                    <button type="button">大学生入团的基本流程是什么？</button>
+                    <button type="button">大学生入党的完整流程是怎样的？</button>
+                    <button type="button">团组织关系怎么转到新学校？</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <form class="composer" id="composer" autocomplete="off">
+              <label class="sr-only" for="input">输入你的问题</label>
+              <textarea
+                id="input"
+                rows="1"
+                maxlength="2000"
+                placeholder="例如：入党需要经过哪几个阶段？"
+              ></textarea>
+              <div class="composer-side">
+                <span class="counter" id="counter">0/2000</span>
+                <button class="send-btn" id="sendBtn" type="submit" aria-label="发送">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M2.4 20.6 22 12 2.4 3.4v6.4L16 12 2.4 14.2z" />
+                  </svg>
+                </button>
+              </div>
+            </form>
+            <p class="composer-hint">Enter 发送 · Shift + Enter 换行 · 回答仅供学习参考</p>
+          </div>
+
+          <aside class="chat-aside" aria-label="使用提示">
+            <div class="aside-block">
+              <h3>怎么问更好</h3>
+              <ul class="tips">
+                <li><span>01</span>流程题直接说“怎么办理”</li>
+                <li><span>02</span>理论题问“是什么 / 为什么”</li>
+                <li><span>03</span>带上你的身份，如“大一团员”</li>
+              </ul>
+            </div>
+            <div class="aside-block">
+              <h3>热门主题</h3>
+              <div class="topic-list">
+                <button type="button" data-q="什么是“三会两制一课”？">三会两制一课</button>
+                <button type="button" data-q="团费缴纳的标准是什么？">团费交纳</button>
+                <button type="button" data-q="推优入党是什么？流程是怎样的？">推优入党</button>
+                <button type="button" data-q="预备党员的预备期怎么算？怎么转正？">预备党员转正</button>
+                <button type="button" data-q="团员有哪些基本权利？">团员权利</button>
+                <button type="button" data-q="入党誓词是什么？">入党誓词</button>
+              </div>
+            </div>
+            <div class="aside-note">
+              <strong>安全边界</strong>
+              <p>涉及处分、政审、档案、名额等个人情况，助手不会猜测，会建议你向学院辅导员、学院团委或学校党委组织部确认。</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="wrap section" id="knowledge">
+        <div class="section-head">
+          <p class="eyebrow"><span class="dot"></span>知识库</p>
+          <h2>按主题找答案</h2>
+          <p>内容依据《中国共产党章程》《中国共产主义青年团章程》及团中央、党中央公开文件整理。</p>
+        </div>
+        <div class="knowledge-grid">
+          <article class="k-card">
+            <span class="k-tag">团务知识</span>
+            <h3>团的性质与组织生活</h3>
+            <p>团的性质、民主集中制、“三会两制一课”、团旗团徽团歌。</p>
+            <div class="k-links">
+              <button type="button" data-q="中国共产主义青年团的性质是什么？">共青团的性质</button>
+              <button type="button" data-q="什么是“三会两制一课”？">三会两制一课</button>
+              <button type="button" data-q="共青团的团歌和团徽分别是什么？">团歌与团徽</button>
+            </div>
+          </article>
+          <article class="k-card">
+            <span class="k-tag">入团事务</span>
+            <h3>从申请到入团宣誓</h3>
+            <p>入团条件、完整流程、团费标准、团组织关系转接。</p>
+            <div class="k-links">
+              <button type="button" data-q="申请加入共青团需要满足什么条件？">入团条件</button>
+              <button type="button" data-q="大学生入团的基本流程是什么？">入团流程</button>
+              <button type="button" data-q="团组织关系怎么转到新学校？">组织关系转接</button>
+            </div>
+          </article>
+          <article class="k-card">
+            <span class="k-tag">入党事务</span>
+            <h3>五个阶段与关键节点</h3>
+            <p>入党条件、五阶段流程、积极分子、预备党员转正、党龄计算。</p>
+            <div class="k-links">
+              <button type="button" data-q="大学生申请入党需要满足什么基本条件？">入党条件</button>
+              <button type="button" data-q="大学生入党的完整流程是怎样的？">入党流程</button>
+              <button type="button" data-q="预备党员的预备期怎么算？怎么转正？">预备党员转正</button>
+            </div>
+          </article>
+          <article class="k-card">
+            <span class="k-tag">推优与评优</span>
+            <h3>团组织推荐与荣誉</h3>
+            <p>推优入党的条件与流程、五四红旗团支部、优秀共青团员评选。</p>
+            <div class="k-links">
+              <button type="button" data-q="推优入党是什么？流程是怎样的？">推优入党</button>
+              <button type="button" data-q="团内评优一般有哪些？怎么申请？">团内评优</button>
+            </div>
+          </article>
+          <article class="k-card">
+            <span class="k-tag">纪律与边界</span>
+            <h3>这些情况要特别注意</h3>
+            <p>自行脱团、团的纪律处分、挂科违纪对入党的影响。</p>
+            <div class="k-links">
+              <button type="button" data-q="什么情况下会被认定为自行脱团？">自行脱团</button>
+              <button type="button" data-q="党的纪律处分有哪几种？">纪律处分</button>
+              <button type="button" data-q="挂科或违纪会影响入党吗？">挂科与违纪</button>
+            </div>
+          </article>
+          <article class="k-card k-card-accent">
+            <span class="k-tag">使用说明</span>
+            <h3>回答是怎么生成的</h3>
+            <p>默认使用本地知识库检索，零配置即可运行；配置 API Key 后可切换为 AI 增强回答。</p>
+            <div class="k-links">
+              <button type="button" data-q="你是谁？你能做什么？">介绍助手</button>
+              <a href="#about">查看开源说明</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-dark" id="about">
+        <div class="wrap">
+          <div class="section-head light">
+            <p class="eyebrow"><span class="dot gold"></span>开源说明</p>
+            <h2>一个可以带走、可以部署的党团助手</h2>
+            <p>
+              前端零框架、服务端零依赖，默认本地知识库模式，开箱即用；需要更强的多轮理解时，再接入大模型。
+              代码采用 MIT 许可，适合课程作业、社团工具和比赛展示。
+            </p>
+          </div>
+          <div class="feature-grid">
+            <article>
+              <h3>开箱即用</h3>
+              <p>无需数据库和 API Key，启动后浏览器直接打开。本地检索按关键词命中回答，断网也能演示。</p>
+            </article>
+            <article>
+              <h3>有依据的回答</h3>
+              <p>知识库按《党章》《团章》和官方文件整理；流程题固定输出“条件—材料—流程—注意事项”。</p>
+            </article>
+            <article>
+              <h3>安全兜底</h3>
+              <p>资料未覆盖或涉及个人具体情况时，不猜测、不编造，统一引导至辅导员、学院团委或党委组织部。</p>
+            </article>
+          </div>
+          <div class="deploy-strip">
+            <code>npm start</code>
+            <span>默认 http://127.0.0.1:8787</span>
+            <code>DEEPSEEK_API_KEY=sk-… npm start</code>
+            <span>切换 AI 增强模式</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong>青语 · 党团事务助手</strong>
+          <p>内容依据《中国共产党章程》《中国共产主义青年团章程》及公开文件整理，仅供学习参考，不替代学校正式答复。</p>
+        </div>
+        <div class="footer-links">
+          <a href="#chat">智能问答</a>
+          <a href="#knowledge">知识库</a>
+          <a href="#about">开源说明</a>
+          <span>MIT License</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

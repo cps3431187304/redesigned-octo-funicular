@@ -1,0 +1,12 @@
+node_modules
+.git
+.gitignore
+docs
+scripts
+preview-*.png
+*.log
+.env
+.env.*
+README.md
+LICENSE
+render.yaml
